@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ficha de Personagem — Sistema RPG</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+/* Barra de contexto da nuvem (acima do topbar/vitals) */
+#cloudBar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:8px 22px;background:var(--panel-alt);border-bottom:1px solid var(--rule);font-size:.76rem;color:var(--ink-dim);
+}
+#cloudBar a{color:var(--gold);text-decoration:none;}
+#cloudBar a:hover{text-decoration:underline;}
+#cloudBar .cloudActions{display:flex;gap:8px;align-items:center;}
+#cloudStatus{font-size:.7rem;color:var(--ink-faint);}
+#cloudStatus.saved{color:var(--teal);}
+#cloudStatus.error{color:var(--rust);}
+@media(max-width:880px){#cloudBar{padding:8px 12px;font-size:.7rem;}}
+</style>
+</head>
+<body>
+
+<div id="cloudBar">
+  <div>← <a href="dashboard.html">Meu Dashboard</a> <span id="cloudRoomInfo"></span></div>
+  <div class="cloudActions">
+    <span id="cloudStatus"></span>
+    <button class="btn small accent" id="btnCloudSave">☁ Salvar na Nuvem</button>
+  </div>
+</div>
+
+<div id="app">
+  <aside id="sidebar">
+    <button id="closeDrawer" aria-label="Fechar menu">✕</button>
+    <div class="brand">
+      <h1>Ficha de Personagem</h1>
+      <small>Sistema RPG — Playtest</small>
+    </div>
+    <div class="char-id">
+      <input type="text" id="charName" placeholder="Nome do personagem">
+      <div class="sub" id="charSubline">Origem não definida</div>
+    </div>
+    <nav id="tabs">
+      <button data-tab="geral" class="active"><span class="idx">01</span>Geral</button>
+      <button data-tab="inventario"><span class="idx">02</span>Inventário</button>
+      <button data-tab="habilidades"><span class="idx">03</span>Habilidades &amp; Traços</button>
+      <button data-tab="conjuracao"><span class="idx">04</span>Conjuração</button>
+      <button data-tab="bio"><span class="idx">05</span>Bio &amp; Anotações</button>
+    </nav>
+    <div id="savebar">
+      <button id="btnSave">⬇ Baixar Ficha (.json)</button>
+      <button id="btnLoad">⬆ Carregar Ficha</button>
+      <input type="file" id="fileload" accept=".json">
+      <button id="btnReset" style="border-color:var(--blood);">✕ Nova Ficha (local)</button>
+      <div class="note">O botão "Salvar na Nuvem" (acima) grava na sua conta. Baixar/Carregar .json é um backup local extra, opcional.</div>
+    </div>
+  </aside>
+  <div id="drawerBackdrop"></div>
+
+  <div id="main">
+    <header id="topbar">
+      <button id="hamburger" aria-label="Abrir menu">☰</button>
+      <div id="topbarName"><span id="topbarNameText">Personagem sem nome</span><small id="topbarOrigin">Origem não definida</small></div>
+    </header>
+    <div id="vitals"></div>
+    <div id="content">
+      <section id="panel-geral" class="panel active"></section>
+      <section id="panel-inventario" class="panel"></section>
+      <section id="panel-habilidades" class="panel"></section>
+      <section id="panel-conjuracao" class="panel"></section>
+      <section id="panel-bio" class="panel"></section>
+    </div>
+    <nav id="bottomnav">
+      <button data-tab="geral" class="active"><span class="bnIcon">◆</span>Geral</button>
+      <button data-tab="inventario"><span class="bnIcon">⎔</span>Itens</button>
+      <button data-tab="habilidades"><span class="bnIcon">✦</span>Hab.</button>
+      <button data-tab="conjuracao"><span class="bnIcon">✷</span>Magia</button>
+      <button data-tab="bio"><span class="bnIcon">▤</span>Bio</button>
+    </nav>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="js/supabaseClient.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/ficha-cloud.js"></script>
+</body>
+</html>

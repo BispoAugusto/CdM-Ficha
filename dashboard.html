@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — Sistema RPG</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app-shell">
+  <header class="app-header">
+    <div class="brand">⚔ Sistema RPG</div>
+    <div class="userbox">
+      <span id="userEmail"></span>
+      <button id="btnLogout">Sair</button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <h1 class="page-title">Dashboard</h1>
+    <p class="page-sub">Suas salas e fichas de personagem, tudo num só lugar.</p>
+
+    <div class="section-block">
+      <h2>Minhas Salas</h2>
+      <div class="card-grid" id="roomsGrid"></div>
+    </div>
+
+    <div class="section-block">
+      <h2>Minhas Fichas <span id="fichaCount" style="color:var(--ink-faint);font-weight:normal;"></span></h2>
+      <div class="card-grid" id="fichasGrid"></div>
+    </div>
+  </main>
+</div>
+
+<!-- Modal: criar sala -->
+<div class="modal-backdrop" id="modalCreateRoom" style="display:none;">
+  <div class="modal-box">
+    <h3>Criar nova sala</h3>
+    <label>Nome da sala</label>
+    <input type="text" id="newRoomName" placeholder="ex: Campanha de Sexta">
+    <div class="modal-actions">
+      <button class="btn" id="btnCancelCreateRoom">Cancelar</button>
+      <button class="btn accent" id="btnConfirmCreateRoom">Criar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: entrar em sala -->
+<div class="modal-backdrop" id="modalJoinRoom" style="display:none;">
+  <div class="modal-box">
+    <h3>Entrar em uma sala</h3>
+    <label>Código da sala</label>
+    <input type="text" id="joinRoomCode" placeholder="ex: A1B2C3" style="text-transform:uppercase;">
+    <div class="modal-actions">
+      <button class="btn" id="btnCancelJoinRoom">Cancelar</button>
+      <button class="btn accent" id="btnConfirmJoinRoom">Entrar</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="js/supabaseClient.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

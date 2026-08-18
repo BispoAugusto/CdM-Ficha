@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sala — Sistema RPG</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app-shell">
+  <header class="app-header">
+    <div class="brand">⚔ Sistema RPG</div>
+    <div class="userbox">
+      <span id="userEmail"></span>
+      <button id="btnLogout">Sair</button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <p><a href="dashboard.html" style="color:var(--gold);text-decoration:none;font-size:.82rem;">← Voltar ao Dashboard</a></p>
+    <h1 class="page-title" id="roomName">Carregando...</h1>
+    <p class="page-sub">Código da sala (compartilhe para convidar): <span class="room-code-box" id="roomCode">------</span></p>
+
+    <div class="section-block">
+      <h2>Membros</h2>
+      <div id="membersList"></div>
+    </div>
+
+    <div class="section-block">
+      <h2>Fichas da Sala <span id="roleNote" style="color:var(--ink-faint);font-weight:normal;font-size:.75rem;"></span></h2>
+      <div class="card-grid" id="roomFichasGrid"></div>
+    </div>
+
+    <div class="section-block" id="dangerZone" style="display:none;">
+      <h2 style="color:var(--rust);border-color:var(--rust);">Zona de Risco</h2>
+      <button class="btn" style="border-color:var(--rust);color:var(--rust);" id="btnDeleteRoom">Excluir esta sala</button>
+    </div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="js/supabaseClient.js"></script>
+<script src="js/sala.js"></script>
+</body>
+</html>

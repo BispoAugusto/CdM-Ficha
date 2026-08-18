@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entrar — Sistema RPG</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="auth-shell">
+  <div class="auth-box">
+    <h1>Sistema RPG</h1>
+    <p class="tagline">Entre com seu e-mail para acessar suas fichas e salas</p>
+
+    <div id="loginForm">
+      <label for="emailInput">E-mail</label>
+      <input type="email" id="emailInput" placeholder="voce@exemplo.com" autocomplete="email">
+      <button class="btn-primary" id="btnSendLink">Enviar link de acesso</button>
+    </div>
+
+    <div id="authMsg"></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="js/supabaseClient.js"></script>
+<script>
+// Se já tem sessão ativa, pula direto pro dashboard
+supabaseClient.auth.getSession().then(({data:{session}})=>{
+  if(session) window.location.href = "dashboard.html";
+});
+
+const msgEl = document.getElementById("authMsg");
+function showMsg(text, kind){
+  msgEl.innerHTML = `<div class="auth-msg ${kind}">${text}</div>`;
+}
+
+document.getElementById("btnSendLink").addEventListener("click", async ()=>{
+  const email = document.getElementById("emailInput").value.trim();
+  if(!email){ showMsg("Digite um e-mail válido.", "err"); return; }
+  showMsg('<span class="loading-spin"></span> Enviando link...', "");
+  const { error } = await supabaseClient.auth.signInWithOtp({
+    email,
+    options: { emailRedirectTo: window.location.origin + window.location.pathname.replace("index.html","") + "dashboard.html" }
+  });
+  if(error){
+    showMsg("Erro ao enviar: " + error.message, "err");
+  } else {
+    showMsg("Link enviado! Confira seu e-mail (e a caixa de spam) e clique no link para entrar.", "ok");
+  }
+});
+
+document.getElementById("emailInput").addEventListener("keydown", e=>{
+  if(e.key==="Enter") document.getElementById("btnSendLink").click();
+});
+</script>
+</body>
+</html>
